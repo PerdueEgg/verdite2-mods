@@ -57,7 +57,7 @@ public sealed partial class EncyclopediaMod
 {
     const uint TruthGlassPlaceCall = 0x80048078;   // func_800474D0 -> func_80035B48, place arm
     const uint TalkFile = 3;                       // COM\TALK.T
-    const uint SaveSlot = 0x8006E5D4;              // u8, 1-3, written by both card load and save
+    const uint SaveSlot = 0x8006E5D4;              // u8, 1-15 (a card's 15 blocks), written by both card load and save
     const uint PlayerX = 0x801994EC, PlayerZ = 0x801994F4;
     const uint FloorHalf = 0x8019953C;             // u16
     const uint Objects = 0x80177714, ObjectSize = 0x44, ObjectCount = 396;
@@ -305,7 +305,7 @@ public sealed partial class EncyclopediaMod
     static void AfterCardSave(CpuContext c, IMemory m)
     {
         int slot = m.ReadU8(SaveSlot);
-        if (slot < 1 || slot > 3) return;
+        if (slot < 1 || slot > 15) return;   // every save slot: the game has more than three
         string path = SlotPath(slot);
         try
         {
